@@ -1,0 +1,4 @@
+# Copy this file to config/db.properties or set SKILLBRIDGE_DB_URL, SKILLBRIDGE_DB_USER, SKILLBRIDGE_DB_PASSWORD
+db.url=jdbc:mysql://localhost:3306/skillbridge?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true
+db.user=YOUR_MYSQL_USER
+db.password=YOUR_MYSQL_PASSWORD

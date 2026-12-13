@@ -1,0 +1,16 @@
+# Compiled & build outputs
+target/
+*.class
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Local database credentials (never commit secrets)
+config/db.properties
+.env
