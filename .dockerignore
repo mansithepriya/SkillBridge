@@ -1,0 +1,15 @@
+# Keep secrets, local build outputs, frontend workspace, and docs out of backend Docker context
+.git/
+.github/
+.idea/
+.vscode/
+config/
+.env
+.env.*
+database/
+docs/
+skillbridge-frontend/
+skillbridge-desktop/src/
+**/target/
+*.log
+*.class

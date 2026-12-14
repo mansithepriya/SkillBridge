@@ -1,0 +1,68 @@
+name: SkillBridge CI
+
+on:
+  push:
+    branches: [ main, staging ]
+  pull_request:
+    branches: [ main, staging ]
+  workflow_dispatch:
+
+jobs:
+  backend:
+    name: Backend & Core Maven Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run Maven tests and package modules
+        run: mvn -B clean package
+
+      - name: Upload packaged web JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: skillbridge-web-jar
+          path: skillbridge-web/target/skillbridge-web-*.jar
+          retention-days: 7
+
+  frontend:
+    name: Frontend Tests & Vite Production Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skillbridge-frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: skillbridge-frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run frontend unit & proxy tests
+        run: npm test
+
+      - name: Build Vite production bundle
+        env:
+          VITE_API_BASE_URL: ""
+        run: npm run build
+
+      - name: Verify production bundle contains no localhost API URL
+        run: |
+          if grep -rn "localhost:8080" dist/; then
+            echo "Error: localhost:8080 found in production dist/ bundle"
+            exit 1
+          fi

@@ -1,0 +1,15 @@
+skillbridge:
+  db:
+    enabled: true
+    url: ${SKILLBRIDGE_DB_URL:${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/skillbridge?serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8}}
+    username: ${SKILLBRIDGE_DB_USER:${SPRING_DATASOURCE_USERNAME:}}
+    password: ${SKILLBRIDGE_DB_PASSWORD:${SPRING_DATASOURCE_PASSWORD:}}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    pool:
+      pool-name: SkillBridgeLocalHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout-ms: 10000
+      idle-timeout-ms: 300000
+      max-lifetime-ms: 1800000
+      initialization-fail-timeout-ms: -1

@@ -11,6 +11,14 @@ target/
 .classpath
 .project
 
-# Local database credentials (never commit secrets)
-config/db.properties
+# Local database credentials and environment files (never commit secrets)
+config/*.properties
+!config/*.properties.example
 .env
+.env.*
+!.env.example
+skillbridge-frontend/.env
+skillbridge-frontend/.env.*
+!skillbridge-frontend/.env.example
+skillbridge-frontend/node_modules/
+skillbridge-frontend/dist/
